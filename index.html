@@ -47,7 +47,9 @@
     background: linear-gradient(180deg, #241e10 0%, #0d0d0d 100%);
     border-bottom: 1.5px solid var(--gold-mid);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
-    z-index: 10;
+    z-index: 30;
+    gap: 6px;
+    flex-wrap: wrap;
   }
 
   .user-profile {
@@ -165,7 +167,7 @@
   .header-actions {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
   }
 
   .header-icon-btn {
@@ -181,13 +183,207 @@
     align-items: center;
     gap: 4px;
     transition: all 0.2s;
+    white-space: nowrap;
   }
 
-  .header-icon-btn:hover {
-    background: rgba(255, 215, 0, 0.25);
+  .header-icon-btn:hover, .header-icon-btn.active-chart {
+    background: rgba(255, 215, 0, 0.26);
+    box-shadow: var(--shadow-gold);
+    border-color: var(--gold-main);
+  }
+
+  /* BẢNG SƠ ĐỒ CẦU (NGAY DƯỚI HEADER) */
+  .chart-drawer {
+    width: 100%;
+    max-width: 860px;
+    margin: 6px auto 0;
+    padding: 0 10px;
+    display: none;
+    z-index: 25;
+  }
+
+  .chart-drawer.show {
+    display: block;
+  }
+
+  .chart-card {
+    background: linear-gradient(180deg, #1f190c 0%, #0d0d0d 100%);
+    border: 2px solid var(--gold-main);
+    border-radius: 16px;
+    padding: 10px 14px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.85), var(--shadow-gold);
+  }
+
+  .chart-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .chart-title {
+    font-size: 13px;
+    font-weight: 900;
+    color: var(--gold-main);
+    letter-spacing: 0.5px;
+  }
+
+  .chart-filters {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .chart-filter-btn {
+    padding: 4px 10px;
+    border-radius: 9px;
+    border: 1px solid var(--gold-mid);
+    background: #141414;
+    color: var(--gold-light);
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .chart-filter-btn.active {
+    background: var(--gold-grad);
+    color: #0a0a0a;
+    border-color: #fff;
+  }
+
+  .chart-grid-wrap {
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .chart-nodes {
+    display: flex;
+    gap: 6px;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .chart-node {
+    min-width: 34px;
+    height: 38px;
+    border-radius: 9px;
+    border: 1.5px solid var(--gold-mid);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 12px;
+    line-height: 1.05;
+    flex-shrink: 0;
+  }
+
+  .chart-node.tai {
+    background: var(--gold-grad);
+    color: #0a0a0a;
+    border-color: #fff3a8;
+  }
+
+  .chart-node.xiu {
+    background: #171717;
+    color: var(--gold-light);
+  }
+
+  .chart-node.bao {
+    background: #4a1111;
+    color: #ff8a80;
+    border-color: #ff5252;
+  }
+
+  .chart-node small {
+    font-size: 9px;
+    opacity: 0.85;
+  }
+
+  .chart-footer-stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--gold-light);
+    font-weight: 700;
+  }
+
+  /* SIDEBAR CHỌN GAME */
+  .game-sidebar-wrap {
+    position: fixed;
+    left: 0;
+    top: 54%;
+    transform: translateY(-50%);
+    z-index: 450;
+    display: flex;
+    align-items: center;
+  }
+
+  .game-sidebar {
+    width: 112px;
+    background: linear-gradient(180deg, #241d0d 0%, #0c0c0c 100%);
+    border: 2px solid var(--gold-main);
+    border-left: none;
+    border-radius: 0 18px 18px 0;
+    padding: 10px 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 4px 0 18px rgba(0, 0, 0, 0.85), var(--shadow-gold);
+    transition: transform 0.22s ease;
+  }
+
+  .game-sidebar-wrap.collapsed .game-sidebar {
+    transform: translateX(-114px);
+  }
+
+  .sidebar-tab-btn {
+    background: #141414;
+    border: 1.5px solid var(--gold-mid);
+    border-radius: 12px;
+    padding: 8px 6px;
+    color: var(--gold-light);
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    text-align: center;
+    line-height: 1.25;
+    transition: all 0.18s;
+  }
+
+  .sidebar-tab-btn.active-tab {
+    background: var(--gold-grad);
+    color: #0a0a0a;
+    border-color: #ffffff;
     box-shadow: var(--shadow-gold);
   }
-    /* MAIN GAME STAGE */
+
+  .sidebar-toggle-btn {
+    width: 28px;
+    height: 44px;
+    background: var(--gold-grad);
+    border: 1.5px solid #fff3a8;
+    border-left: none;
+    border-radius: 0 12px 12px 0;
+    color: #0a0a0a;
+    font-weight: 900;
+    font-size: 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 3px 0 10px rgba(255, 215, 0, 0.4);
+  }
+  /* MAIN GAME STAGE */
   .game-wrapper {
     flex: 1;
     display: flex;
@@ -377,7 +573,7 @@
     filter: brightness(1.15);
   }
 
-  /* Đĩa Xúc Xắc Trung Tâm */
+  /* Đĩa Xúc Xắc Trung Tâm + Cái Bát Kéo Mở */
   .dice-bowl {
     width: 146px;
     height: 146px;
@@ -393,6 +589,7 @@
     padding: 22px;
     margin: 0 auto;
     position: relative;
+    overflow: hidden;
   }
 
   .dice-bowl.shaking {
@@ -403,6 +600,54 @@
     0% { transform: translate(-4px, -3px) rotate(-4deg); }
     50% { transform: translate(4px, 2px) rotate(3deg); }
     100% { transform: translate(-2px, 4px) rotate(-2deg); }
+  }
+
+  /* CÁI BÁT ÚP - KÉO ĐỂ MỞ */
+  .shaker-bowl-cover {
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ffe875 0%, #c8961e 24%, #4f3a08 62%, #120d03 100%);
+    border: 3px solid #ffe875;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.85), 0 0 16px rgba(255, 215, 0, 0.55);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 6;
+    transform: translate(0px, -135%);
+    opacity: 0;
+    pointer-events: none;
+    touch-action: none;
+    cursor: grab;
+    transition: opacity 0.25s ease;
+  }
+
+  .shaker-bowl-cover.covered {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .shaker-bowl-cover.dragging {
+    cursor: grabbing;
+  }
+
+  .bowl-knob {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff6be 0%, #ffd700 45%, #8b6914 100%);
+    border: 2px solid #3a2a04;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.9);
+    margin-bottom: 4px;
+  }
+
+  .bowl-text {
+    font-size: 10px;
+    font-weight: 900;
+    color: #fff3b0;
+    letter-spacing: 0.8px;
+    text-shadow: 0 1px 4px #000;
   }
 
   .die {
@@ -492,7 +737,6 @@
     transform: translateY(-2px);
     box-shadow: var(--shadow-gold);
   }
-
   /* Hàng nút hành động: ALL-IN, ĐẶT CƯỢC, HỦY */
   .action-buttons-row {
     display: flex;
@@ -513,6 +757,7 @@
     letter-spacing: 0.5px;
     box-shadow: 0 4px 14px rgba(255, 215, 0, 0.4);
     transition: all 0.2s;
+    touch-action: manipulation;
   }
 
   .btn-main-action:hover {
@@ -524,13 +769,203 @@
     opacity: 0.5;
     cursor: not-allowed;
     transform: none;
-      }
-    /* FOOTER */
+  }
+
+  /* GAME BẮN CÁ */
+  .fish-game-section {
+    flex: 1;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 12px;
+    width: 100%;
+  }
+
+  .fish-top-hud {
+    width: 100%;
+    max-width: 820px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: rgba(10, 18, 28, 0.9);
+    border: 1.5px solid var(--gold-mid);
+    border-radius: 14px;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+  }
+
+  .fish-hud-pill {
+    background: #090e16;
+    border: 1px solid var(--gold-dark);
+    border-radius: 10px;
+    padding: 5px 10px;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--gold-light);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .fish-hud-pill.event-pill {
+    border-color: #26c6da;
+    color: #80deea;
+  }
+
+  .fish-buy-bar {
+    width: 100%;
+    max-width: 820px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: linear-gradient(180deg, #1d180a 0%, #0b0d12 100%);
+    border: 1.5px solid var(--gold-main);
+    border-radius: 14px;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+  }
+
+  .minute-stepper {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #080808;
+    border: 1px solid var(--gold-mid);
+    border-radius: 10px;
+    padding: 3px 8px;
+  }
+
+  .step-btn {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    border: 1px solid var(--gold-main);
+    background: var(--gold-grad);
+    color: #0a0a0a;
+    font-weight: 900;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  .fish-canvas-box {
+    position: relative;
+    width: 100%;
+    max-width: 820px;
+    height: 410px;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 3px solid var(--gold-main);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.9), var(--shadow-gold);
+    background: linear-gradient(180deg, #062847 0%, #041629 55%, #020b14 100%);
+  }
+
+  #fishCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* TAY GẠT TRÁI PHẢI ĐIỀU CHỈNH KHẨU PHÁO */
+  .cannon-lever-bar {
+    width: 100%;
+    max-width: 820px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: rgba(12, 16, 22, 0.92);
+    border: 1.5px solid var(--gold-mid);
+    border-radius: 14px;
+    padding: 7px 14px;
+    margin-top: 8px;
+    touch-action: none;
+  }
+
+  .lever-label {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--gold-light);
+    white-space: nowrap;
+  }
+
+  .cannon-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    flex: 1;
+    max-width: 340px;
+    height: 10px;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #1b2a38 0%, #3d3110 50%, #1b2a38 100%);
+    border: 1px solid var(--gold-main);
+    outline: none;
+    cursor: pointer;
+    touch-action: none;
+  }
+
+  .cannon-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--gold-grad);
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+    cursor: grab;
+  }
+
+  .cannon-slider::-moz-range-thumb {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--gold-grad);
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+    cursor: grab;
+  }
+
+  .btn-toggle-auto {
+    padding: 5px 10px;
+    border-radius: 10px;
+    border: 1.5px solid var(--gold-mid);
+    background: #141414;
+    color: var(--gold-light);
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .btn-toggle-auto.auto-on {
+    background: var(--gold-grad);
+    color: #0a0a0a;
+    border-color: #fff;
+  }
+
+  .fish-bottom-controls {
+    width: 100%;
+    max-width: 820px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 8px;
+    touch-action: none;
+  }
+
+  /* FOOTER */
   .bottom-footer {
     background: linear-gradient(0deg, #1f190c 0%, #0a0a0a 100%);
     border-top: 1.5px solid var(--gold-mid);
     padding: 6px 10px 8px;
     text-align: center;
+    z-index: 20;
   }
 
   .footer-nav {
@@ -558,7 +993,6 @@
     color: var(--gold-main);
     text-shadow: 0 0 8px var(--gold-main);
   }
-
   /* MODAL POPUPS */
   .modal-overlay {
     position: fixed;
@@ -803,6 +1237,18 @@
     white-space: nowrap;
   }
 
+  .btn-admin-boss {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1.5px solid #80deea;
+    background: linear-gradient(135deg, #00838f 0%, #004d40 100%);
+    color: #e0f7fa;
+    font-weight: 900;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
   @media (max-width: 520px) {
     .board-arena {
       grid-template-columns: 1fr 118px 1fr;
@@ -841,11 +1287,19 @@
       padding: 9px 15px;
       font-size: 12px;
     }
+    .fish-canvas-box {
+      height: 310px;
+    }
+    .game-sidebar {
+      width: 96px;
+    }
+    .game-sidebar-wrap.collapsed .game-sidebar {
+      transform: translateX(-98px);
+    }
   }
 </style>
 </head>
 <body>
-
   <!-- HEADER -->
   <header class="top-header">
     <div style="display:flex;align-items:center;gap:4px;">
@@ -869,12 +1323,54 @@
     </div>
 
     <div class="header-actions">
+      <button class="header-icon-btn" id="btnToggleChart" onclick="toggleChartDrawer()">📊 Sơ Đồ</button>
       <button class="header-icon-btn" onclick="showServerNotice()">🔔 Tin Tức</button>
       <button class="header-icon-btn" onclick="openSettingsModal()">⚙ Cài Đặt</button>
     </div>
   </header>
-    <!-- MAIN GAME -->
-  <main class="game-wrapper">
+
+  <!-- BẢNG SƠ ĐỒ CẦU (XEM VÒNG TRƯỚC CỦA MÌNH & BOT) -->
+  <div class="chart-drawer" id="chartDrawer">
+    <div class="chart-card">
+      <div class="chart-header">
+        <div class="chart-title">📊 SƠ ĐỒ CẦU & LỊCH SỬ VÒNG ĐẤU</div>
+        <div class="chart-filters">
+          <button type="button" class="chart-filter-btn active" data-filter="ALL" onclick="setChartFilter('ALL')">Tất cả</button>
+          <button type="button" class="chart-filter-btn" data-filter="PLAYER" onclick="setChartFilter('PLAYER')">Của tôi</button>
+          <button type="button" class="chart-filter-btn" data-filter="BOT" onclick="setChartFilter('BOT')">Bot</button>
+        </div>
+      </div>
+      <div class="chart-grid-wrap">
+        <div class="chart-nodes" id="chartNodes"></div>
+      </div>
+      <div class="chart-footer-stats">
+        <span id="chartSummary">Tài: 0 • Xỉu: 0 • Bão: 0</span>
+        <span id="chartPrediction">Gợi ý cầu: Đang cập nhật...</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIDEBAR CHỌN GAME (2 GAME) -->
+  <div class="game-sidebar-wrap" id="gameSidebarWrap">
+    <div class="game-sidebar">
+      <button type="button" class="sidebar-tab-btn active-tab" id="tabTaiXiu" onclick="switchGameTab('TAI_XIU')">
+        <span>🎲</span>
+        <span>Tài Xỉu (Xóc Đĩa)</span>
+      </button>
+      <button type="button" class="sidebar-tab-btn" id="tabBanCa" onclick="switchGameTab('BAN_CA')">
+        <svg width="24" height="18" viewBox="0 0 36 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 11 C11 4, 21 4, 27 11 C21 18, 11 18, 7 11 Z"></path>
+          <path d="M27 11 L34 5 L32 11 L34 17 Z"></path>
+          <circle cx="12" cy="10" r="1.3" fill="currentColor"></circle>
+        </svg>
+        <span>Bắn Cá</span>
+      </button>
+    </div>
+    <button type="button" class="sidebar-toggle-btn" id="sidebarToggleBtn" onclick="toggleGameSidebar()" title="Ẩn/Hiện Sidebar">‹</button>
+  </div>
+
+  <!-- MAIN GAME: TÀI XỈU (XÓC ĐĨA) -->
+  <main class="game-wrapper" id="taiXiuSection">
     <div class="game-title-banner">
       <div class="game-title">🎲 TÀI XỈU 🎲</div>
       <div class="session-id" id="sessionLabel">#934042 • Chọn mức cược & đặt cửa</div>
@@ -906,8 +1402,12 @@
           <button class="btn-side-place" onclick="selectSide('TAI')">CHỌN TÀI</button>
         </div>
 
-        <!-- ĐĨA XÚC XẮC -->
+        <!-- ĐĨA XÚC XẮC + CÁI BÁT KÉO MỞ -->
         <div class="dice-bowl" id="diceBowl">
+          <div class="shaker-bowl-cover" id="shakerBowlCover">
+            <div class="bowl-knob"></div>
+            <div class="bowl-text">KÉO MỞ BÁT</div>
+          </div>
           <div class="die" id="die1"></div>
           <div class="die" id="die2"></div>
           <div class="die" id="die3"></div>
@@ -949,6 +1449,44 @@
       <button class="btn-main-action" id="btnCancel" onclick="cancelBet()">HỦY</button>
     </div>
   </main>
+  <!-- GAME BẮN CÁ -->
+  <section class="fish-game-section" id="banCaSection">
+    <div class="fish-top-hud">
+      <div class="fish-hud-pill">🎯 Điểm: <span id="fishPointsDisplay">0</span></div>
+      <div class="fish-hud-pill">⏱ <span id="fishTimerDisplay">Còn: 00:00</span></div>
+      <div class="fish-hud-pill event-pill">🧜‍♀️ <span id="eventTimerDisplay">Boss SK: 10:00</span></div>
+      <div class="fish-hud-pill">🔫 Cấp súng: <span id="gunLevelLabel">1 (Xanh)</span></div>
+      <button type="button" class="btn-main-action" style="padding:6px 14px;font-size:12px;" onclick="convertPointsToMoney()">ĐỔI TIỀN (1000đm = 100K)</button>
+    </div>
+
+    <div class="fish-buy-bar">
+      <span style="font-size:12px;font-weight:800;color:#FFD700;">Thời gian lượt:</span>
+      <div class="minute-stepper">
+        <button type="button" class="step-btn" onclick="changeBuyMinutes(-1)">-</button>
+        <span id="buyMinutesValue" style="min-width:52px;text-align:center;font-weight:900;font-size:13px;color:#fff;">1 phút</span>
+        <button type="button" class="step-btn" onclick="changeBuyMinutes(1)">+</button>
+      </div>
+      <span id="buyPriceLabel" style="font-size:13px;font-weight:800;color:#FFE875;">Giá: 50.000 tiền</span>
+      <button type="button" class="btn-main-action" id="btnBuyTurn" style="padding:7px 16px;font-size:12px;" onclick="buyFishTurn()">MUA LƯỢT</button>
+    </div>
+
+    <div class="fish-canvas-box">
+      <canvas id="fishCanvas" width="820" height="410"></canvas>
+    </div>
+
+    <!-- TAY GẠT TRÁI PHẢI ĐIỀU CHỈNH KHẨU PHÁO -->
+    <div class="cannon-lever-bar">
+      <span class="lever-label">◀ Trái</span>
+      <input type="range" id="cannonAngleSlider" class="cannon-slider" min="-165" max="-15" value="-90" step="1" oninput="onCannonLeverInput(this.value)">
+      <span class="lever-label">Phải ▶</span>
+      <button type="button" id="btnAutoSweep" class="btn-toggle-auto auto-on" onclick="toggleAutoSweep()">Tự quay: BẬT</button>
+    </div>
+
+    <div class="fish-bottom-controls">
+      <button type="button" class="btn-main-action" id="btnFireGun">🔫 BẮN</button>
+      <button type="button" class="btn-main-action" id="btnUpgradeGun" onclick="upgradeCannon()">⬆ NÂNG CẤP SÚNG (<span id="upgradeGunCost">200.000</span>)</button>
+    </div>
+  </section>
 
   <!-- FOOTER -->
   <footer class="bottom-footer">
@@ -978,6 +1516,18 @@
       <div class="modal-title" id="alertTitle">THÔNG BÁO</div>
       <div class="modal-text" id="alertMessage"></div>
       <button class="btn-main-action" onclick="closeModal('alertModal')">ĐÓNG</button>
+    </div>
+  </div>
+
+  <!-- POPUP HẾT LƯỢT BẮN CÁ -->
+  <div class="modal-overlay" id="outOfTurnModal">
+    <div class="modal-box">
+      <div class="modal-title">HẾT LƯỢT CHƠI</div>
+      <div class="modal-text">Hết lượt chơi! Mua thêm để tiếp tục</div>
+      <div class="modal-btn-group">
+        <button class="btn-main-action" onclick="buyMoreTurnFromPopup()">MUA THÊM</button>
+        <button class="btn-main-action" style="background:#333;color:#FFD700;" onclick="closeModal('outOfTurnModal')">ĐÓNG</button>
+      </div>
     </div>
   </div>
 
@@ -1034,16 +1584,20 @@
         <button onclick="adminAddMoney()">NHẬN</button>
       </div>
     </div>
-    <div class="admin-section" style="margin-bottom:0;">
+    <div class="admin-section">
       <label>CHỈNH TỈ LỆ (0-100%):</label>
       <div class="admin-row">
         <input type="number" id="adminWinRateInput" min="0" max="100" placeholder="0 - 100">
         <button onclick="adminSetCustomRate()">ÁP DỤNG</button>
       </div>
     </div>
+    <div class="admin-section" style="margin-bottom:0;">
+      <label>BOSS SỰ KIỆN:</label>
+      <button type="button" class="btn-admin-boss" onclick="adminSpawnEventBoss()">🧜‍♀️ GỌI BOSS NGƯỜI CÁ</button>
+    </div>
   </div>
-  <script>
-  const STORAGE_KEY = 'tai_xiu_vip_data_v2';
+<script>
+  const STORAGE_KEY = 'tai_xiu_vip_data_v3';
 
   // TRẠNG THÁI GAME (MẶC ĐỊNH: TIỀN = 0, TÊN = "Hưng Mod", TỈ LỆ = 50)
   let balance = 0;
@@ -1053,15 +1607,57 @@
   let currentBet = 0;
   let selectedSide = null; // 'TAI' hoặc 'XIU'
   let isRolling = false;
+  let isBowlCovered = false; // Bát vẫn úp sau khi sóc, chờ người chơi kéo mở
+  let pendingRoundResult = null;
   let sessionNumber = 934042;
   let historyList = ['tai', 'xiu', 'tai', 'tai', 'xiu', 'tai', 'xiu', 'xiu', 'tai', 'tai'];
+
+  // DỮ LIỆU SƠ ĐỒ CẦU (BOT + NGƯỜI CHƠI)
+  let chartFilter = 'ALL'; // 'ALL' | 'PLAYER' | 'BOT'
+  let roundChartLog = [
+    { session: 934032, type: 'tai', sum: 14, source: 'BOT' },
+    { session: 934033, type: 'xiu', sum: 8, source: 'BOT' },
+    { session: 934034, type: 'tai', sum: 12, source: 'BOT' },
+    { session: 934035, type: 'tai', sum: 15, source: 'BOT' },
+    { session: 934036, type: 'xiu', sum: 9, source: 'BOT' },
+    { session: 934037, type: 'tai', sum: 11, source: 'BOT' },
+    { session: 934038, type: 'xiu', sum: 7, source: 'BOT' },
+    { session: 934039, type: 'xiu', sum: 10, source: 'BOT' },
+    { session: 934040, type: 'tai', sum: 13, source: 'BOT' },
+    { session: 934041, type: 'tai', sum: 16, source: 'BOT' }
+  ];
+
+  // TRẠNG THÁI BẮN CÁ
+  let fishPoints = 0;
+  let fishRemainingSeconds = 0;
+  let buyMinutes = 1;
+  let gunLevel = 1; // 1: Xanh, 2: Tím, 3: Đỏ, 4: Vàng kim
+  const PRICE_PER_MINUTE = 50000;
+
+  // SỰ KIỆN BOSS NGƯỜI CÁ (10 PHÚT = 600 GIÂY)
+  const EVENT_INTERVAL_SECONDS = 600;
+  let eventCountdownSeconds = EVENT_INTERVAL_SECONDS;
+  let autoSweepCannon = true;
+  let isHoldingFireButton = false;
+
+  const gunConfigs = [
+    { level: 1, name: 'Xanh', color: '#29b6f6', glow: '#00e5ff', width: 12, length: 42, damage: 1, range: 360, cooldown: 220, upgradeCost: 200000 },
+    { level: 2, name: 'Tím', color: '#ab47bc', glow: '#ea80fc', width: 15, length: 48, damage: 2, range: 430, cooldown: 180, upgradeCost: 500000 },
+    { level: 3, name: 'Đỏ', color: '#ef5350', glow: '#ff8a80', width: 18, length: 54, damage: 4, range: 510, cooldown: 145, upgradeCost: 1200000 },
+    { level: 4, name: 'Vàng kim', color: '#ffd700', glow: '#fff59d', width: 22, length: 62, damage: 7, range: 640, cooldown: 110, upgradeCost: null }
+  ];
 
   function saveProgress() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         money: balance,
         nickname: nickname,
-        winRate: activeWinRate
+        winRate: activeWinRate,
+        fishPoints: fishPoints,
+        fishRemainingSeconds: fishRemainingSeconds,
+        gunLevel: gunLevel,
+        roundChartLog: roundChartLog.slice(-40),
+        historyList: historyList.slice(-20)
       }));
     } catch (e) {}
   }
@@ -1083,7 +1679,124 @@
           pendingPresetRate = data.winRate;
         }
       }
+      if (typeof data.fishPoints === 'number' && !isNaN(data.fishPoints)) {
+        fishPoints = Math.max(0, Math.floor(data.fishPoints));
+      }
+      if (typeof data.fishRemainingSeconds === 'number' && !isNaN(data.fishRemainingSeconds)) {
+        fishRemainingSeconds = Math.max(0, Math.floor(data.fishRemainingSeconds));
+      }
+      if (typeof data.gunLevel === 'number' && data.gunLevel >= 1 && data.gunLevel <= 4) {
+        gunLevel = Math.floor(data.gunLevel);
+      }
+      if (Array.isArray(data.roundChartLog) && data.roundChartLog.length > 0) {
+        roundChartLog = data.roundChartLog.slice(-40);
+      }
+      if (Array.isArray(data.historyList) && data.historyList.length > 0) {
+        historyList = data.historyList.slice(-20);
+      }
     } catch (e) {}
+  }
+
+  function toggleChartDrawer() {
+    const drawer = document.getElementById('chartDrawer');
+    const btn = document.getElementById('btnToggleChart');
+    const isOpen = drawer.classList.toggle('show');
+    btn.classList.toggle('active-chart', isOpen);
+    if (isOpen) renderChartDrawer();
+  }
+
+  function setChartFilter(filterName) {
+    chartFilter = filterName;
+    document.querySelectorAll('.chart-filter-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-filter') === filterName);
+    });
+    renderChartDrawer();
+  }
+
+  function renderChartDrawer() {
+    const container = document.getElementById('chartNodes');
+    if (!container) return;
+
+    const filtered = roundChartLog.filter(item => {
+      if (chartFilter === 'PLAYER') return item.source === 'PLAYER';
+      if (chartFilter === 'BOT') return item.source === 'BOT';
+      return true;
+    }).slice(-20);
+
+    container.innerHTML = '';
+    if (filtered.length === 0) {
+      container.innerHTML = '<span style="font-size:12px;color:#bbb;">Chưa có vòng nào ở bộ lọc này.</span>';
+    } else {
+      filtered.forEach(item => {
+        const node = document.createElement('div');
+        node.className = `chart-node ${item.type}`;
+        const label = item.type === 'tai' ? 'T' : (item.type === 'xiu' ? 'X' : 'B');
+        node.title = `#${item.session} • ${item.source === 'PLAYER' ? 'Bạn' : 'Bot'} • Tổng ${item.sum}`;
+        node.innerHTML = `<span>${label}</span><small>${item.sum}</small>`;
+        container.appendChild(node);
+      });
+    }
+
+    const taiCount = roundChartLog.filter(x => x.type === 'tai').length;
+    const xiuCount = roundChartLog.filter(x => x.type === 'xiu').length;
+    const baoCount = roundChartLog.filter(x => x.type === 'bao').length;
+    document.getElementById('chartSummary').textContent = `Tài: ${taiCount} • Xỉu: ${xiuCount} • Bão: ${baoCount}`;
+
+    const last6 = roundChartLog.slice(-6);
+    const t6 = last6.filter(x => x.type === 'tai').length;
+    const x6 = last6.filter(x => x.type === 'xiu').length;
+    let pred = 'Cầu cân bằng (50/50)';
+    if (t6 - x6 >= 2) pred = 'Gợi ý cầu: Nghiêng TÀI (bệt/xả)';
+    else if (x6 - t6 >= 2) pred = 'Gợi ý cầu: Nghiêng XỈU (bệt/xả)';
+    document.getElementById('chartPrediction').textContent = pred;
+  }
+
+  function recordBotRound() {
+    if (isRolling || isBowlCovered) return;
+    const d1 = Math.floor(Math.random() * 6) + 1;
+    const d2 = Math.floor(Math.random() * 6) + 1;
+    const d3 = Math.floor(Math.random() * 6) + 1;
+    const sum = d1 + d2 + d3;
+    const isTriple = (d1 === d2 && d2 === d3);
+    const type = isTriple ? 'bao' : (sum >= 11 ? 'tai' : 'xiu');
+
+    roundChartLog.push({
+      session: sessionNumber,
+      type,
+      sum,
+      source: 'BOT'
+    });
+    if (type !== 'bao') historyList.push(type);
+    sessionNumber++;
+    renderHistory();
+    renderChartDrawer();
+    saveProgress();
+  }
+  function toggleGameSidebar() {
+    const wrap = document.getElementById('gameSidebarWrap');
+    const btn = document.getElementById('sidebarToggleBtn');
+    wrap.classList.toggle('collapsed');
+    btn.textContent = wrap.classList.contains('collapsed') ? '›' : '‹';
+  }
+
+  function switchGameTab(tabName) {
+    const txSection = document.getElementById('taiXiuSection');
+    const bcSection = document.getElementById('banCaSection');
+    const tabTX = document.getElementById('tabTaiXiu');
+    const tabBC = document.getElementById('tabBanCa');
+
+    if (tabName === 'TAI_XIU') {
+      txSection.style.display = 'flex';
+      bcSection.style.display = 'none';
+      tabTX.classList.add('active-tab');
+      tabBC.classList.remove('active-tab');
+    } else {
+      txSection.style.display = 'none';
+      bcSection.style.display = 'flex';
+      tabTX.classList.remove('active-tab');
+      tabBC.classList.add('active-tab');
+      updateFishUI();
+    }
   }
 
   function getInitials(name) {
@@ -1157,6 +1870,8 @@
     document.getElementById('boxTai').classList.toggle('selected-side', selectedSide === 'TAI');
     document.getElementById('boxXiu').classList.toggle('selected-side', selectedSide === 'XIU');
     renderPresetButtons();
+    renderChartDrawer();
+    updateFishUI();
   }
 
   function openRenameModal() {
@@ -1201,21 +1916,21 @@
 
   // CHỌN MỨC CƯỢC & CỬA
   function addChip(amount) {
-    if (isRolling) return;
+    if (isRolling || isBowlCovered) return;
     currentBet += amount;
     document.getElementById('resultBanner').textContent = 'Mức cược đang chọn: ' + formatMoney(currentBet);
     updateUI();
   }
 
   function allIn() {
-    if (isRolling) return;
+    if (isRolling || isBowlCovered) return;
     currentBet = balance > 0 ? balance : 100000;
     document.getElementById('resultBanner').textContent = 'ALL-IN: ' + formatMoney(currentBet);
     updateUI();
   }
 
   function cancelBet() {
-    if (isRolling) return;
+    if (isRolling || isBowlCovered) return;
     currentBet = 0;
     selectedSide = null;
     document.getElementById('resultBanner').textContent = 'Đã hủy cược';
@@ -1223,13 +1938,12 @@
   }
 
   function selectSide(side) {
-    if (isRolling) return;
+    if (isRolling || isBowlCovered) return;
     selectedSide = side;
     document.getElementById('resultBanner').textContent =
       `Cửa ${side === 'TAI' ? 'TÀI' : 'XỈU'} • Cược: ${formatMoney(currentBet)}`;
     updateUI();
   }
-
   // LẮC XÚC XẮC & TÍNH KẾT QUẢ
   function generateDiceOutcome() {
     const wantWin = (Math.random() * 100) < activeWinRate;
@@ -1256,13 +1970,17 @@
   }
 
   function placeAndRoll() {
-    if (isRolling) return;
+    if (isRolling || isBowlCovered) return;
     if (currentBet <= 0 || !selectedSide) return;
 
     isRolling = true;
     const bowl = document.getElementById('diceBowl');
+    const cover = document.getElementById('shakerBowlCover');
+
+    cover.style.transform = 'translate(0px, 0px)';
+    cover.classList.add('covered');
     bowl.classList.add('shaking');
-    document.getElementById('resultBanner').textContent = 'Đang lắc...';
+    document.getElementById('resultBanner').textContent = 'Đang úp bát & lắc...';
 
     const rollInterval = setInterval(() => {
       renderDie('die1', Math.floor(Math.random() * 6) + 1);
@@ -1283,45 +2001,114 @@
       const isTriple = (d1 === d2 && d2 === d3);
       let resultText = '';
       let isWin = false;
+      let chartType = 'bao';
 
       if (isTriple) {
         resultText = `BÃO ${d1}-${d2}-${d3}`;
         isWin = false;
+        chartType = 'bao';
       } else if (total >= 11 && total <= 17) {
         resultText = `TÀI (${total})`;
         isWin = (selectedSide === 'TAI');
-        historyList.push('tai');
+        chartType = 'tai';
       } else {
         resultText = `XỈU (${total})`;
         isWin = (selectedSide === 'XIU');
-        historyList.push('xiu');
+        chartType = 'xiu';
       }
 
-      if (isWin) {
-        balance += currentBet;
-        document.getElementById('resultBanner').textContent = `${resultText} • +${formatMoney(currentBet)}`;
-      } else {
-        balance -= currentBet;
-        document.getElementById('resultBanner').textContent = `${resultText} • -${formatMoney(currentBet)}`;
-      }
-
-      saveProgress();
-
-      sessionNumber++;
-      document.getElementById('sessionLabel').textContent = `#${sessionNumber} • ${resultText}`;
-      document.getElementById('potTai').textContent = formatMoney(700000000 + Math.floor(Math.random() * 95000000));
-      document.getElementById('potXiu').textContent = formatMoney(700000000 + Math.floor(Math.random() * 95000000));
-      document.getElementById('taiPlayers').textContent = 1700 + Math.floor(Math.random() * 500);
-      document.getElementById('xiuPlayers').textContent = 1700 + Math.floor(Math.random() * 500);
-
-      renderHistory();
-      currentBet = 0;
-      selectedSide = null;
+      pendingRoundResult = {
+        bet: currentBet,
+        side: selectedSide,
+        resultText,
+        total,
+        isWin,
+        chartType
+      };
+      isBowlCovered = true;
       isRolling = false;
-      updateUI();
-    }, 1100);
+      document.getElementById('resultBanner').textContent = 'Đã sóc xong! Kéo bát để mở kết quả';
+    }, 1150);
   }
 
+  function revealBowlResult() {
+    if (!isBowlCovered || !pendingRoundResult) return;
+    const cover = document.getElementById('shakerBowlCover');
+    cover.classList.remove('covered');
+    cover.classList.remove('dragging');
+    cover.style.transform = 'translate(0px, -135%)';
+
+    const res = pendingRoundResult;
+    pendingRoundResult = null;
+    isBowlCovered = false;
+
+    roundChartLog.push({
+      session: sessionNumber,
+      type: res.chartType,
+      sum: res.total,
+      source: 'PLAYER'
+    });
+    if (res.chartType !== 'bao') {
+      historyList.push(res.chartType);
+    }
+
+    if (res.isWin) {
+      balance += res.bet;
+      document.getElementById('resultBanner').textContent = `${res.resultText} • +${formatMoney(res.bet)}`;
+    } else {
+      balance -= res.bet;
+      document.getElementById('resultBanner').textContent = `${res.resultText} • -${formatMoney(res.bet)}`;
+    }
+
+    saveProgress();
+
+    sessionNumber++;
+    document.getElementById('sessionLabel').textContent = `#${sessionNumber} • ${res.resultText}`;
+    document.getElementById('potTai').textContent = formatMoney(700000000 + Math.floor(Math.random() * 95000000));
+    document.getElementById('potXiu').textContent = formatMoney(700000000 + Math.floor(Math.random() * 95000000));
+    document.getElementById('taiPlayers').textContent = 1700 + Math.floor(Math.random() * 500);
+    document.getElementById('xiuPlayers').textContent = 1700 + Math.floor(Math.random() * 500);
+
+    renderHistory();
+    currentBet = 0;
+    selectedSide = null;
+    updateUI();
+  }
+
+  // Kéo bát thủ công bằng chuột hoặc cảm ứng
+  const bowlCover = document.getElementById('shakerBowlCover');
+  let bowlDragging = false, bowlStartX = 0, bowlStartY = 0, bowlDx = 0, bowlDy = 0;
+
+  bowlCover.addEventListener('pointerdown', (e) => {
+    if (!isBowlCovered) return;
+    bowlDragging = true;
+    bowlStartX = e.clientX;
+    bowlStartY = e.clientY;
+    bowlDx = 0;
+    bowlDy = 0;
+    bowlCover.classList.add('dragging');
+    bowlCover.setPointerCapture(e.pointerId);
+  });
+
+  bowlCover.addEventListener('pointermove', (e) => {
+    if (!bowlDragging || !isBowlCovered) return;
+    bowlDx = e.clientX - bowlStartX;
+    bowlDy = e.clientY - bowlStartY;
+    bowlCover.style.transform = `translate(${bowlDx}px, ${bowlDy}px)`;
+    if (Math.hypot(bowlDx, bowlDy) > 58) {
+      bowlDragging = false;
+      revealBowlResult();
+    }
+  });
+
+  bowlCover.addEventListener('pointerup', () => {
+    if (!bowlDragging) return;
+    bowlDragging = false;
+    bowlCover.classList.remove('dragging');
+    if (isBowlCovered) {
+      bowlCover.style.transform = 'translate(0px, 0px)';
+    }
+  });
   // CÀI ĐẶT & NHẬP CODE
   function openSettingsModal() {
     document.getElementById('codeInput').value = '';
@@ -1371,6 +2158,12 @@
     }
   }
 
+  function adminSpawnEventBoss() {
+    spawnMermaidBoss();
+    eventCountdownSeconds = EVENT_INTERVAL_SECONDS;
+    updateFishUI();
+  }
+
   // Kéo thả nút logo Admin (chuột + cảm ứng)
   const adminLogo = document.getElementById('adminLogo');
   let isDragging = false, hasMoved = false, offsetX = 0, offsetY = 0;
@@ -1397,6 +2190,516 @@
     if (!hasMoved) toggleAdminPanel();
   });
 
+  // HỆ THỐNG MUA LƯỢT, ĐỔI ĐIỂM & TAY GẠT PHÁO
+  function formatCountdown(sec) {
+    const safeSec = Math.max(0, Math.floor(sec));
+    const mm = String(Math.floor(safeSec / 60)).padStart(2, '0');
+    const ss = String(safeSec % 60).padStart(2, '0');
+    return `Còn: ${mm}:${ss}`;
+  }
+
+  function formatEventCountdown(sec) {
+    const safeSec = Math.max(0, Math.floor(sec));
+    const mm = String(Math.floor(safeSec / 60)).padStart(2, '0');
+    const ss = String(safeSec % 60).padStart(2, '0');
+    return `Boss SK: ${mm}:${ss}`;
+  }
+
+  function onCannonLeverInput(degVal) {
+    const deg = Number(degVal);
+    cannonAngle = (deg * Math.PI) / 180;
+    if (autoSweepCannon) {
+      autoSweepCannon = false;
+      updateAutoSweepBtn();
+    }
+  }
+
+  function toggleAutoSweep() {
+    autoSweepCannon = !autoSweepCannon;
+    updateAutoSweepBtn();
+  }
+
+  function updateAutoSweepBtn() {
+    const btn = document.getElementById('btnAutoSweep');
+    if (!btn) return;
+    btn.classList.toggle('auto-on', autoSweepCannon);
+    btn.textContent = autoSweepCannon ? 'Tự quay: BẬT' : 'Tự quay: TẮT';
+  }
+
+  function changeBuyMinutes(delta) {
+    buyMinutes = Math.max(1, Math.min(60, buyMinutes + delta));
+    updateFishUI();
+  }
+
+  function buyFishTurn() {
+    const cost = buyMinutes * PRICE_PER_MINUTE;
+    if (balance < cost) return;
+    balance -= cost;
+    fishRemainingSeconds += buyMinutes * 60;
+    updateUI();
+    saveProgress();
+  }
+
+  function buyMoreTurnFromPopup() {
+    closeModal('outOfTurnModal');
+    const cost = buyMinutes * PRICE_PER_MINUTE;
+    if (balance >= cost) {
+      buyFishTurn();
+    } else {
+      openAlert('THÔNG BÁO', 'Không đủ tiền');
+    }
+  }
+
+  function convertPointsToMoney() {
+    if (fishPoints < 1000) return;
+    const chunks = Math.floor(fishPoints / 1000);
+    fishPoints -= chunks * 1000;
+    balance += chunks * 100000;
+    updateUI();
+    saveProgress();
+  }
+
+  function upgradeCannon() {
+    const cfg = gunConfigs[gunLevel - 1];
+    if (!cfg || !cfg.upgradeCost) return;
+    if (balance < cfg.upgradeCost) return;
+    balance -= cfg.upgradeCost;
+    gunLevel++;
+    updateUI();
+    saveProgress();
+  }
+
+  function updateFishUI() {
+    const cost = buyMinutes * PRICE_PER_MINUTE;
+    const cfg = gunConfigs[gunLevel - 1] || gunConfigs[0];
+
+    document.getElementById('fishPointsDisplay').textContent = formatMoney(fishPoints);
+    document.getElementById('fishTimerDisplay').textContent = formatCountdown(fishRemainingSeconds);
+    document.getElementById('eventTimerDisplay').textContent =
+      hasMermaidActive() ? 'Boss SK: ĐANG XUẤT HIỆN!' : formatEventCountdown(eventCountdownSeconds);
+    document.getElementById('gunLevelLabel').textContent = `${cfg.level} (${cfg.name})`;
+    document.getElementById('buyMinutesValue').textContent = `${buyMinutes} phút`;
+    document.getElementById('buyPriceLabel').textContent = `Giá: ${formatMoney(cost)} tiền`;
+
+    const buyBtn = document.getElementById('btnBuyTurn');
+    if (balance < cost) {
+      buyBtn.disabled = true;
+      buyBtn.textContent = 'Không đủ tiền';
+    } else {
+      buyBtn.disabled = false;
+      buyBtn.textContent = 'MUA LƯỢT';
+    }
+
+    const fireBtn = document.getElementById('btnFireGun');
+    fireBtn.disabled = (fishRemainingSeconds <= 0);
+
+    const upBtn = document.getElementById('btnUpgradeGun');
+    if (cfg.upgradeCost === null) {
+      upBtn.disabled = true;
+      upBtn.textContent = 'MAX CẤP (VÀNG KIM)';
+    } else {
+      upBtn.disabled = (balance < cfg.upgradeCost);
+      upBtn.innerHTML = `⬆ NÂNG CẤP SÚNG (<span id="upgradeGunCost">${formatMoney(cfg.upgradeCost)}</span>)`;
+    }
+  }
+  // CANVAS BẮN CÁ
+  const fishCanvas = document.getElementById('fishCanvas');
+  const fishCtx = fishCanvas.getContext('2d');
+
+  const cannonPos = { x: fishCanvas.width / 2, y: fishCanvas.height - 32 };
+  let cannonAngle = -Math.PI / 2;
+  let cannonSweepDir = 1;
+  let lastShotTime = 0;
+
+  let fishes = [];
+  let bullets = [];
+  let bubbles = [];
+
+  for (let i = 0; i < 24; i++) {
+    bubbles.push({
+      x: Math.random() * fishCanvas.width,
+      y: Math.random() * fishCanvas.height,
+      r: 2 + Math.random() * 4,
+      speed: 0.4 + Math.random() * 0.9
+    });
+  }
+
+  function hasMermaidActive() {
+    return fishes.some(f => f.isMermaidBoss);
+  }
+
+  function spawnMermaidBoss() {
+    if (hasMermaidActive()) return;
+    const fromLeft = Math.random() < 0.5;
+    fishes.push({
+      isMermaidBoss: true,
+      isBoss: true,
+      x: fromLeft ? -75 : fishCanvas.width + 75,
+      y: 120 + Math.random() * 90,
+      vx: fromLeft ? 0.55 : -0.55,
+      radius: 52,
+      hp: 55,
+      maxHp: 55,
+      points: 1500,
+      color: '#4fc3f7',
+      finColor: '#26a69a',
+      phase: Math.random() * Math.PI * 2
+    });
+  }
+
+  function spawnFish(forceBoss = false) {
+    const isBoss = forceBoss || (Math.random() < 0.14);
+    const fromLeft = Math.random() < 0.5;
+    const speed = isBoss ? (0.7 + Math.random() * 0.5) : (1.2 + Math.random() * 1.6);
+
+    fishes.push({
+      isMermaidBoss: false,
+      isBoss: isBoss,
+      x: fromLeft ? -55 : fishCanvas.width + 55,
+      y: 45 + Math.random() * (fishCanvas.height - 150),
+      vx: fromLeft ? speed : -speed,
+      radius: isBoss ? 44 : (16 + Math.random() * 8),
+      hp: isBoss ? 22 : (2 + Math.floor(Math.random() * 2)),
+      maxHp: isBoss ? 22 : 3,
+      points: isBoss ? 500 : (60 + Math.floor(Math.random() * 60)),
+      color: isBoss ? '#ffab00' : (Math.random() < 0.5 ? '#29b6f6' : '#ffb74d'),
+      finColor: isBoss ? '#ff3d00' : '#ffd54f',
+      phase: Math.random() * Math.PI * 2
+    });
+  }
+
+  for (let i = 0; i < 8; i++) {
+    spawnFish(i === 2);
+  }
+
+  setInterval(() => {
+    if (fishes.length < 11) {
+      spawnFish(false);
+    }
+  }, 1600);
+
+  // Đếm ngược lượt chơi, sự kiện Boss Người Cá (10 phút) & nhịp cầu Bot nhẹ
+  let botTickCounter = 0;
+  setInterval(() => {
+    if (fishRemainingSeconds > 0) {
+      fishRemainingSeconds--;
+      saveProgress();
+      if (fishRemainingSeconds === 0) {
+        document.getElementById('outOfTurnModal').classList.add('show');
+      }
+    }
+
+    if (!hasMermaidActive()) {
+      eventCountdownSeconds--;
+      if (eventCountdownSeconds <= 0) {
+        spawnMermaidBoss();
+        eventCountdownSeconds = EVENT_INTERVAL_SECONDS;
+      }
+    }
+
+    botTickCounter++;
+    if (botTickCounter % 25 === 0) {
+      recordBotRound();
+    }
+
+    updateFishUI();
+  }, 1000);
+
+  function drawMermaidBoss(ctx, f) {
+    ctx.save();
+    ctx.shadowColor = '#4dd0e1';
+    ctx.shadowBlur = 18;
+
+    ctx.fillStyle = '#2980b9';
+    ctx.beginPath();
+    ctx.ellipse(-10, -20, 26, 20, -0.25, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#4fc3f7';
+    ctx.beginPath();
+    ctx.ellipse(-6, -24, 20, 14, -0.15, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#26a69a';
+    ctx.beginPath();
+    ctx.moveTo(0, 6);
+    ctx.quadraticCurveTo(-22, 26, -34, 44);
+    ctx.quadraticCurveTo(-18, 38, -8, 26);
+    ctx.quadraticCurveTo(6, 20, 10, 6);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = '#80cbc4';
+    ctx.beginPath();
+    ctx.moveTo(-32, 42);
+    ctx.quadraticCurveTo(-54, 34, -58, 48);
+    ctx.quadraticCurveTo(-40, 52, -32, 42);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(-32, 42);
+    ctx.quadraticCurveTo(-44, 62, -26, 62);
+    ctx.quadraticCurveTo(-24, 48, -32, 42);
+    ctx.fill();
+
+    ctx.fillStyle = '#80deea';
+    ctx.beginPath();
+    ctx.ellipse(2, 6, 12, 5, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#f8d0b5';
+    ctx.beginPath();
+    ctx.ellipse(2, -6, 11, 13, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#e0e0e0';
+    ctx.beginPath();
+    ctx.arc(-2, -6, 5.5, 0, Math.PI * 2);
+    ctx.arc(6, -6, 5.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#90a4ae';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    ctx.fillStyle = '#fde2cb';
+    ctx.beginPath();
+    ctx.arc(3, -24, 13, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#29b6f6';
+    ctx.beginPath();
+    ctx.arc(2, -28, 13.5, Math.PI, Math.PI * 2.05);
+    ctx.fill();
+
+    ctx.fillStyle = '#cfd8dc';
+    ctx.beginPath();
+    ctx.arc(-6, -34, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#263238';
+    ctx.beginPath();
+    ctx.arc(0, -24, 2.5, 0, Math.PI * 2);
+    ctx.arc(8, -24, 2.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.arc(0.8, -24.8, 0.9, 0, Math.PI * 2);
+    ctx.arc(8.8, -24.8, 0.9, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.strokeStyle = '#c0392b';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.arc(4, -20, 3.5, 0.15, Math.PI - 0.15);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function fireCannonManual() {
+    if (fishRemainingSeconds <= 0) {
+      isHoldingFireButton = false;
+      document.getElementById('outOfTurnModal').classList.add('show');
+      return;
+    }
+    const now = Date.now();
+    const cfg = gunConfigs[gunLevel - 1] || gunConfigs[0];
+    if (now - lastShotTime < cfg.cooldown) return;
+    lastShotTime = now;
+
+    const muzzleX = cannonPos.x + Math.cos(cannonAngle) * cfg.length;
+    const muzzleY = cannonPos.y + Math.sin(cannonAngle) * cfg.length;
+
+    bullets.push({
+      x: muzzleX,
+      y: muzzleY,
+      startX: muzzleX,
+      startY: muzzleY,
+      vx: Math.cos(cannonAngle) * 8.5,
+      vy: Math.sin(cannonAngle) * 8.5,
+      damage: cfg.damage,
+      maxRange: cfg.range,
+      color: cfg.color,
+      glow: cfg.glow,
+      radius: 4 + gunLevel * 1.3
+    });
+  }
+
+  const fireGunBtn = document.getElementById('btnFireGun');
+  fireGunBtn.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    isHoldingFireButton = true;
+    fireCannonManual();
+  });
+  window.addEventListener('pointerup', () => {
+    isHoldingFireButton = false;
+  });
+  window.addEventListener('pointercancel', () => {
+    isHoldingFireButton = false;
+  });
+  function drawOceanAndFish() {
+    fishCtx.clearRect(0, 0, fishCanvas.width, fishCanvas.height);
+
+    fishCtx.fillStyle = 'rgba(179, 229, 252, 0.25)';
+    bubbles.forEach(b => {
+      b.y -= b.speed;
+      if (b.y < -10) {
+        b.y = fishCanvas.height + 10;
+        b.x = Math.random() * fishCanvas.width;
+      }
+      fishCtx.beginPath();
+      fishCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+      fishCtx.fill();
+    });
+
+    for (let i = fishes.length - 1; i >= 0; i--) {
+      const f = fishes[i];
+      f.x += f.vx;
+      f.phase += 0.08;
+      const swimY = f.y + Math.sin(f.phase) * 4;
+
+      if ((f.vx > 0 && f.x > fishCanvas.width + 95) || (f.vx < 0 && f.x < -95)) {
+        fishes.splice(i, 1);
+        continue;
+      }
+
+      fishCtx.save();
+      fishCtx.translate(f.x, swimY);
+      if (f.vx < 0) fishCtx.scale(-1, 1);
+
+      if (f.isMermaidBoss) {
+        drawMermaidBoss(fishCtx, f);
+      } else {
+        fishCtx.fillStyle = f.finColor;
+        fishCtx.beginPath();
+        fishCtx.moveTo(-f.radius * 0.85, 0);
+        fishCtx.lineTo(-f.radius * 1.45, -f.radius * 0.55);
+        fishCtx.lineTo(-f.radius * 1.45, f.radius * 0.55);
+        fishCtx.closePath();
+        fishCtx.fill();
+
+        fishCtx.fillStyle = f.color;
+        fishCtx.beginPath();
+        fishCtx.ellipse(0, 0, f.radius * 1.15, f.radius * 0.7, 0, 0, Math.PI * 2);
+        fishCtx.fill();
+        fishCtx.lineWidth = f.isBoss ? 2.5 : 1.5;
+        fishCtx.strokeStyle = f.isBoss ? '#ffd700' : 'rgba(255,255,255,0.45)';
+        fishCtx.stroke();
+
+        fishCtx.fillStyle = '#ffffff';
+        fishCtx.beginPath();
+        fishCtx.arc(f.radius * 0.62, -f.radius * 0.16, f.isBoss ? 5 : 3, 0, Math.PI * 2);
+        fishCtx.fill();
+        fishCtx.fillStyle = '#000000';
+        fishCtx.beginPath();
+        fishCtx.arc(f.radius * 0.68, -f.radius * 0.16, f.isBoss ? 2.4 : 1.5, 0, Math.PI * 2);
+        fishCtx.fill();
+      }
+
+      if (f.isBoss || f.isMermaidBoss) {
+        fishCtx.scale(f.vx < 0 ? -1 : 1, 1);
+        fishCtx.fillStyle = f.isMermaidBoss ? '#80deea' : '#ffd700';
+        fishCtx.font = 'bold 12px Segoe UI';
+        fishCtx.textAlign = 'center';
+        fishCtx.fillText(f.isMermaidBoss ? 'BOSS SỰ KIỆN • NGƯỜI CÁ' : 'BOSS', 0, -f.radius - 14);
+
+        const barW = f.isMermaidBoss ? 92 : 64;
+        const hpRatio = Math.max(0, f.hp / f.maxHp);
+        fishCtx.fillStyle = 'rgba(0,0,0,0.75)';
+        fishCtx.fillRect(-barW / 2, -f.radius - 8, barW, 6);
+        fishCtx.fillStyle = f.isMermaidBoss ? '#26c6da' : '#ff3d00';
+        fishCtx.fillRect(-barW / 2, -f.radius - 8, barW * hpRatio, 6);
+      }
+
+      fishCtx.restore();
+    }
+  }
+
+  function updateBulletsAndCannon() {
+    if (isHoldingFireButton && fishRemainingSeconds > 0) {
+      fireCannonManual();
+    }
+
+    for (let i = bullets.length - 1; i >= 0; i--) {
+      const b = bullets[i];
+      b.x += b.vx;
+      b.y += b.vy;
+
+      const traveled = Math.hypot(b.x - b.startX, b.y - b.startY);
+      if (traveled > b.maxRange || b.x < -20 || b.x > fishCanvas.width + 20 || b.y < -20 || b.y > fishCanvas.height + 20) {
+        bullets.splice(i, 1);
+        continue;
+      }
+
+      fishCtx.save();
+      fishCtx.shadowColor = b.glow;
+      fishCtx.shadowBlur = 10;
+      fishCtx.fillStyle = b.color;
+      fishCtx.beginPath();
+      fishCtx.arc(b.x, b.y, b.radius, 0, Math.PI * 2);
+      fishCtx.fill();
+      fishCtx.restore();
+
+      let hitFish = false;
+      for (let j = fishes.length - 1; j >= 0; j--) {
+        const f = fishes[j];
+        const dist = Math.hypot(b.x - f.x, b.y - f.y);
+        if (dist < f.radius + b.radius) {
+          f.hp -= b.damage;
+          hitFish = true;
+          if (f.hp <= 0) {
+            fishPoints += f.points;
+            fishes.splice(j, 1);
+            saveProgress();
+            updateFishUI();
+          }
+          break;
+        }
+      }
+      if (hitFish) {
+        bullets.splice(i, 1);
+      }
+    }
+
+    if (autoSweepCannon) {
+      cannonAngle += cannonSweepDir * 0.018;
+      if (cannonAngle > -0.26) {
+        cannonAngle = -0.26;
+        cannonSweepDir = -1;
+      } else if (cannonAngle < -Math.PI + 0.26) {
+        cannonAngle = -Math.PI + 0.26;
+        cannonSweepDir = 1;
+      }
+      const slider = document.getElementById('cannonAngleSlider');
+      if (slider) {
+        slider.value = Math.round((cannonAngle * 180) / Math.PI);
+      }
+    }
+
+    const cfg = gunConfigs[gunLevel - 1] || gunConfigs[0];
+    fishCtx.save();
+    fishCtx.translate(cannonPos.x, cannonPos.y);
+    fishCtx.rotate(cannonAngle);
+    fishCtx.shadowColor = cfg.glow;
+    fishCtx.shadowBlur = 12;
+    fishCtx.fillStyle = cfg.color;
+    fishCtx.fillRect(0, -cfg.width / 2, cfg.length, cfg.width);
+    fishCtx.restore();
+
+    fishCtx.save();
+    fishCtx.beginPath();
+    fishCtx.arc(cannonPos.x, cannonPos.y, 20, 0, Math.PI * 2);
+    fishCtx.fillStyle = '#141414';
+    fishCtx.fill();
+    fishCtx.lineWidth = 2.5;
+    fishCtx.strokeStyle = cfg.color;
+    fishCtx.stroke();
+    fishCtx.restore();
+  }
+
+  function fishLoop() {
+    drawOceanAndFish();
+    updateBulletsAndCannon();
+    requestAnimationFrame(fishLoop);
+  }
+
   // KHỞI TẠO BAN ĐẦU
   loadProgress();
   renderDie('die1', 6);
@@ -1404,6 +2707,7 @@
   renderDie('die3', 3);
   renderHistory();
   updateUI();
+  fishLoop();
 </script>
 </body>
 </html>
